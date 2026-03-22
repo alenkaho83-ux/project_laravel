@@ -1,0 +1,116 @@
+html, 
+body {
+    height: 100%;
+}
+
+body {
+    padding-top: 40px;
+    height:100%;
+    display: flex;
+    flex-direction: column;
+}
+
+div.container {
+flex: 1 0 auto;
+}
+
+.starter-template {
+    padding: 25px 15px 25px;
+    text-align: center;
+ 
+}
+
+.item {
+    font-size: 25px;
+ }  
+ .offset {
+    margin: 10px;
+ }
+
+table {
+    text-align: left;
+}
+
+div.form-inline form {
+    display: inline;
+}
+
+div.labels {
+    position: absolute;
+}
+
+div.labels span.badge {
+    display: block;
+}
+
+span.badge.badge-success {
+    color: #fff;
+    background-color: #28a745;
+}
+
+span.badge.badge-warning {
+    color: #fff;
+    background-color: #dc3545;
+}
+
+span.badge.badge-danger {
+    color: #212529;
+    background-color: #ffc107;
+}
+
+div.filters {
+    padding: 5px;
+}
+
+.filter {
+    margin-right: 5px;
+}
+.card {
+    margin-top: 55px;
+    overflow: hidden;
+}
+.pic {
+    max-width: 180px;
+    max-height: 180px;
+    transition: transform 0.15s ease;
+    object-fit: cover;
+ 
+ }
+.pic:hover {
+    transform: scale(1.6);
+}
+
+footer {
+    padding-top: 30px;
+    padding-bottom: 10px;
+    color: #99979c;
+    background-color: #2a2730;
+    flex: 0 0 auto;
+
+}
+
+footer a {
+    color:#99979c;
+    font-size: 14px;
+    line-height: 24px;
+}
+footer a:hover {
+    color:#eae6e6;
+}
+footer li{
+    color: #E8A671;
+}
+
+
+.img-holder {
+    height: 150px;
+    overflow: hidden;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+.img-holder:hover img {transition: transform .5s;}
+.img-holder:hover img { transform: scale(1.15); }
+
+.card-title {font-weight: bold; margin-top: 10px;}
+.modal {background-color: rgba(0, 0, 0, 0.65);}
+.modal-dialog {max-width: 700px;}

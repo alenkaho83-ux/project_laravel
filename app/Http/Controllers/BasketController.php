@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Order;
+use App\Models\Sku;
+use App\Models\Coupon;
+use Illuminate\Support\Facades\Auth;
+use App\Classes\Basket;
+use App\Http\Requests\AddCouponRequest;
+
+class BasketController extends Controller
+{
+  public function basket()
+  {
+    $order = (new Basket())->getOrder();
+
+    return view('basket', compact('order'));
+  }
+
+  public function basketConfirm(Request $request)
+  {
+
+    $basket = new Basket();
+    if ($basket->getOrder()->hasCoupon() && !$basket->getOrder()->coupon->availableForUse()) {
+      $basket->clearCoupon();
+      session()->flash('warning', __('coupon_not_available'));
+      return redirect()->route('basket');
+    }
+    $email = Auth::check() ? Auth::user()->email : $request->email;
+
+    if ($basket->saveOrder($request->name, $request->phone, $email)) {
+
+      session()->flash('success', __('basket.order_confirmed'));
+    } else {
+      session()->flash('warning',  __('basket.product') . __('basket.product_not_available'));
+    }
+
+
+
+    return redirect()->route('index');
+  }
+
+  public function basketPlace()
+  {
+
+    $basket = new Basket();
+    $order = $basket->getOrder();
+    if (!$basket->countAvailable()) {
+      session()->flash('warning',  __('basket.product') . __('basket.product_not_available'));
+      return redirect()->route('basket');
+    }
+    return view('order', compact('order'));
+  }
+
+  public function basketAdd(Sku $sku)
+  {
+
+    $result = (new Basket(true))->addSku($sku);
+
+    if ($result) {
+      session()->flash('success', __('basket.product') . $sku->product->__('name') . __('basket.product_added'));
+    } else {
+      session()->flash('warning', __('basket.product') . $sku->product->__('name') . __('basket.product_not_available'));
+    }
+
+    return redirect()->route('basket');
+  }
+
+  public function basketRemove(Sku $sku)
+  {
+    (new Basket())->removeSku($sku);
+    session()->flash('warning', __('basket.product') . $sku->product->__('name') . __('basket.product_removed'));
+    return redirect()->route('basket');
+  }
+
+  public function setCoupon(AddCouponRequest $request)
+  {
+
+    $coupon = Coupon::where('code', $request->coupon)->first();
+
+    if ($coupon->availableForUse()) {
+      (new Basket())->setCoupon($coupon);
+
+      session()->flash('success', __('basket.coupon'));
+    } else {
+      session()->flash('warning', __('basket.coupon_not_used'));
+    }
+
+    return redirect()->route('basket');
+  }
+}
